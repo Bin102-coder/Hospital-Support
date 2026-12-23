@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from app.config import settings
 from app.database import Base, engine
 from app.routers import analyze, reports, auth, admin
 
@@ -10,7 +11,7 @@ app = FastAPI(title="Hospital Support API", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],  # Next.js
+    allow_origins=[o.strip().rstrip("/") for o in settings.FRONTEND_ORIGINS.split(",") if o.strip()],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

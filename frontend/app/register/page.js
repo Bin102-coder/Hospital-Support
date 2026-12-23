@@ -4,6 +4,7 @@ import Link from 'next/link'
 import axios from 'axios'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '../context/AuthContext'
+import { API_URL } from '../lib/api'
 import { UserPlus, KeyRound, User, Mail, Lock, Loader2, AlertCircle, Stethoscope, HeartHandshake } from 'lucide-react'
 import AuthShell, { inputClass } from '../components/AuthShell'
 
@@ -25,11 +26,11 @@ export default function RegisterPage() {
     setError('')
     setSubmitting(true)
     try {
-      const res = await axios.post('http://localhost:8000/api/auth/register', form)
+      const res = await axios.post(`${API_URL}/api/auth/register`, form)
       login(res.data.access_token, res.data.user)
       router.push(res.data.user.role === 'doctor' ? '/doctor' : '/trieu-chung')
     } catch (err) {
-      setError(err.response?.data?.detail || 'Đăng ký thất bại')
+      setError(err.response ? (err.response.data?.detail || 'Đăng ký thất bại') : 'Không kết nối được máy chủ. Vui lòng thử lại sau ít phút.')
     } finally {
       setSubmitting(false)
     }

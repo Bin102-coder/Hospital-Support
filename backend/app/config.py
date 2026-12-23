@@ -3,6 +3,8 @@ from pydantic_settings import BaseSettings
 class Settings(BaseSettings):
     OPENAI_API_KEY: str
     DATABASE_URL: str
+    # Các trang web được phép gọi API (cách nhau bởi dấu phẩy)
+    FRONTEND_ORIGINS: str = "http://localhost:3000,https://hospital-support-gray.vercel.app"
     JWT_SECRET: str = "doi_thanh_chuoi_random_dai"
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24  # 1 ngày

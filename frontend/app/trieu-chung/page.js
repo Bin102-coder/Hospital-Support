@@ -7,6 +7,7 @@ import {
   ClipboardCheck, ShieldCheck, Clock, Thermometer,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { API_URL } from '../lib/api'
 import PageBanner from '../components/PageBanner'
 
 const urgencyStyle = {
@@ -56,7 +57,7 @@ export default function SymptomPage() {
     try {
       const token = localStorage.getItem('token')
       const res = await axios.post(
-        'http://localhost:8000/api/analyze',
+        `${API_URL}/api/analyze`,
         { raw_input: input },
         { headers: { Authorization: `Bearer ${token}` } }
       )
@@ -71,7 +72,7 @@ export default function SymptomPage() {
       } else if (status === 422) {
         setError('Mô tả quá ngắn hoặc không hợp lệ. Vui lòng mô tả chi tiết hơn (ít nhất 5 ký tự).')
       } else if (!err.response) {
-        setError('Không kết nối được máy chủ. Vui lòng kiểm tra Backend đã chạy chưa (cổng 8000).')
+        setError('Không kết nối được máy chủ. Vui lòng thử lại sau ít phút.')
       } else {
         setError(typeof detail === 'string' ? detail : 'Có lỗi xảy ra khi phân tích. Vui lòng thử lại.')
       }

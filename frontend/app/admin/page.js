@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation'
 import axios from 'axios'
 import { ShieldCheck, Plus, Trash2, Users, KeyRound, Loader2, Stethoscope, HeartHandshake, UserCircle2 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { API_URL } from '../lib/api'
 import PageBanner from '../components/PageBanner'
 
 const ROLE = {
@@ -36,8 +37,8 @@ export default function AdminDashboard() {
   }, [user, authLoading, router])
 
   const fetchAll = () => {
-    axios.get('http://localhost:8000/api/admin/doctor-codes', getConfig()).then(r => setCodes(r.data))
-    axios.get('http://localhost:8000/api/admin/users', getConfig()).then(r => setUsers(r.data))
+    axios.get(`${API_URL}/api/admin/doctor-codes`, getConfig()).then(r => setCodes(r.data))
+    axios.get(`${API_URL}/api/admin/users`, getConfig()).then(r => setUsers(r.data))
   }
 
   useEffect(() => {
@@ -50,7 +51,7 @@ export default function AdminDashboard() {
 
   const handleCreateCode = async () => {
     try {
-      await axios.post('http://localhost:8000/api/admin/doctor-codes',
+      await axios.post(`${API_URL}/api/admin/doctor-codes`,
         { code: newCode || null }, getConfig())
       setNewCode('')
       fetchAll()
@@ -61,14 +62,14 @@ export default function AdminDashboard() {
 
   const handleRevoke = async (id) => {
     if (!confirm('Xóa hẳn mã này khỏi hệ thống? Hành động không thể hoàn tác.')) return
-    await axios.delete(`http://localhost:8000/api/admin/doctor-codes/${id}`, getConfig())
+    await axios.delete(`${API_URL}/api/admin/doctor-codes/${id}`, getConfig())
     fetchAll()
   }
 
   const handleDeleteUser = async (id) => {
     if (!confirm('Xóa người dùng này?')) return
     try {
-      await axios.delete(`http://localhost:8000/api/admin/users/${id}`, getConfig())
+      await axios.delete(`${API_URL}/api/admin/users/${id}`, getConfig())
       fetchAll()
     } catch (err) {
       alert(err.response?.data?.detail || 'Lỗi xóa')

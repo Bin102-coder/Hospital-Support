@@ -4,6 +4,7 @@ import Link from 'next/link'
 import axios from 'axios'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '../context/AuthContext'
+import { API_URL } from '../lib/api'
 import { LogIn, Mail, Lock, Loader2, AlertCircle } from 'lucide-react'
 import AuthShell, { inputClass } from '../components/AuthShell'
 
@@ -20,14 +21,14 @@ export default function LoginPage() {
     setError('')
     setSubmitting(true)
     try {
-      const res = await axios.post('http://localhost:8000/api/auth/login', { email, password })
+      const res = await axios.post(`${API_URL}/api/auth/login`, { email, password })
       login(res.data.access_token, res.data.user)
       const role = res.data.user.role
       if (role === 'admin') router.push('/admin')
       else if (role === 'doctor') router.push('/doctor')
       else router.push('/trieu-chung')
     } catch (err) {
-      setError(err.response?.data?.detail || 'Đăng nhập thất bại')
+      setError(err.response ? (err.response.data?.detail || 'Đăng nhập thất bại') : 'Không kết nối được máy chủ. Vui lòng thử lại sau ít phút.')
     } finally {
       setSubmitting(false)
     }

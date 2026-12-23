@@ -9,6 +9,7 @@ import {
   Thermometer, HeartPulse, Gauge, Droplets,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { API_URL } from '../lib/api'
 import PageBanner from '../components/PageBanner'
 
 const URGENCY = {
@@ -46,7 +47,7 @@ export default function DoctorDashboard() {
 
   const fetchReports = () => {
     setFetching(true)
-    axios.get('http://localhost:8000/api/reports/', getConfig())
+    axios.get(`${API_URL}/api/reports/`, getConfig())
       .then(res => setReports(res.data))
       .catch(err => {
         if (err.response?.status === 401 || err.response?.status === 403) {
@@ -74,7 +75,7 @@ export default function DoctorDashboard() {
   const handleConfirm = async (e, id) => {
     e.stopPropagation() // Ngăn sự kiện click lan ra dòng
     try {
-      await axios.post(`http://localhost:8000/api/reports/${id}/confirm`, {
+      await axios.post(`${API_URL}/api/reports/${id}/confirm`, {
         doctor_note: "Bác sĩ đã xem xét và xác nhận.",
       }, getConfig())
       fetchReports()
@@ -87,7 +88,7 @@ export default function DoctorDashboard() {
     e.stopPropagation()
     if (confirm('Bạn có chắc chắn muốn xóa ca bệnh này không?')) {
       try {
-        await axios.delete(`http://localhost:8000/api/reports/${id}`, getConfig())
+        await axios.delete(`${API_URL}/api/reports/${id}`, getConfig())
         fetchReports()
       } catch (err) {
         alert('Lỗi khi xóa')
@@ -104,7 +105,7 @@ export default function DoctorDashboard() {
 
   const handleSaveEdit = async () => {
     try {
-      await axios.put(`http://localhost:8000/api/reports/${editingId}`, {
+      await axios.put(`${API_URL}/api/reports/${editingId}`, {
         override_urgency: editUrgency,
         doctor_note: editNote
       }, getConfig())
